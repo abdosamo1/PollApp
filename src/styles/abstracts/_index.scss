@@ -1,0 +1,4 @@
+// Tools & helpers — no CSS output. Safe to @use in components.
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';
