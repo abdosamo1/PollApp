@@ -1,1 +1,23 @@
-<p>surveys-ending-soon works!</p>
+<section class="ending-soon">
+  <h3 class="ending-soon__title">Ending soon surveys</h3>
+
+  <div class="ending-soon__list">
+    @if (loading) {
+      @for (s of skeletons; track s) {
+        <article class="card card--skeleton" aria-hidden="true"></article>
+      }
+    } @else {
+      @for (survey of surveys; track survey.id) {
+        <article class="card">
+          <div class="card__body">
+            <span class="card__category">{{ survey.category }}</span>
+            <h3 class="card__title">{{ survey.title }}</h3>
+          </div>
+          <span class="card__badge">{{ endsLabel(survey.endsInDays) }}</span>
+        </article>
+      } @empty {
+        <p class="ending-soon__empty">No surveys ending soon.</p>
+      }
+    }
+  </div>
+</section>

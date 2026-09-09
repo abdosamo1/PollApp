@@ -2,45 +2,25 @@
 
 html,
 body {
-  font-family: 'Mulish', sans-serif;
+  font-family: $font-body;
 }
 
-
-.btn{
-  font-family: 'Nokora', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 100%;
-  letter-spacing: 0px;
-  text-align: center;
-}
-
-h1{
-  font-family: 'Nerko One', sans-serif;
-  font-weight: 400;
+h1 {
+  font-family: $font-display;
+  font-weight: $fw-regular;
   font-size: 100px;
   line-height: 89px;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   text-align: left;
   color: $primary-orange;
 }
 
-.headder-texts p{
-  font-size: 24px;
-  @include standart-font-style;
-}
-
-.draft{
-  font-size: 16px;
-  @include standart-font-style;
-}
-
-h2{
-  color: #EE9236;
-  font-family: 'Nerko One', sans-serif;
-  font-weight: 400;
+h2 {
+  font-family: $font-display;
+  font-weight: $fw-regular;
   font-size: 56px;
   line-height: 100%;
-  letter-spacing: 0%;
+  letter-spacing: 0;
   text-align: left;
+  color: #ee9236;
 }

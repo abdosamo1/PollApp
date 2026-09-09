@@ -1,0 +1,86 @@
+@use '../../../../styles/abstracts' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.ending-soon {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__title {
+    font-size: 24px;
+    @include standart-font-style;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  &__empty {
+    opacity: 0.7;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 220px;
+  padding: 24px;
+  background: $bg-color;
+  border-radius: $main-card-radius;
+
+  &--skeleton {
+    background: rgba(255, 255, 255, 0.06);
+    animation: skeleton-pulse 1.4s ease-in-out infinite;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__category {
+    font-size: 13px;
+    color: rgba($primary-purple, 0.6);
+  }
+
+  &__title {
+    font-size: 22px;
+    font-weight: $fw-bold;
+    line-height: 1.2;
+    color: $primary-purple;
+  }
+
+  &__badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: $secondary-orange;
+    font-size: 13px;
+    color: $primary-purple;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 860px) {
+  .ending-soon__list {
+    grid-template-columns: 1fr;
+  }
+}

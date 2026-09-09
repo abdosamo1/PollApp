@@ -1,24 +1,46 @@
 @use '../../../../styles/abstracts' as *;
 
+:host {
+  display: block;
+  width: 100%;
+  align-self: stretch;
+}
+
 .new-survey {
   @include flex-center-col;
-  align-items: flex-start;
+  justify-content: flex-start;
   gap: 48px;
+  width: 100%;
+  min-height: 100%;
   padding: 40px 54px;
   background: $primary-purple;
   border-radius: $form-radius;
-  height: 100%;
 
-  &__head{
+  &__head {
     @include flex-center;
-    justify-content: space-between;
     width: 100%;
+    justify-content: space-between;
   }
 
-  &__action {
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
     width: 100%;
+    padding: 40px 32px;
+    background: #8E709929;
+    border-radius: $main-card-radius;
+  }
+
+  &__error {
+    color: #ff9d9d;
+  }
+
+  &__foot {
     @include flex-center;
+    width: 100%;
     justify-content: flex-end;
+  }
 }
 
 .draft {
@@ -26,60 +48,156 @@
   border-radius: 0 14px 0 0;
   background-color: $secondary-orange;
   color: $primary-purple;
-
+  font-size: 16px;
+  @include standart-font-style;
 }
 
-.new-survey__title {
-  margin-bottom: $xs-gap;
+.survey {
+  display: flex;
+  gap: 64px;
+
+  &__basics {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__description {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.row {
+  display: flex;
+  gap: 24px;
+
+  .field {
+    flex: 1;
+  }
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: $xs-gap;
+  gap: 8px;
 
-  input {
-    padding: $inputs-padding;
-    border-radius: $inputs-radius;
-    background: $bg-color;
-    color: $primary-purple;
+  &__label {
+    @include standart-font-style;
+    font-size: 18px;
+    font-weight: 700;
+
+    em {
+      font-style: normal;
+      opacity: 0.6;
+    }
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input,
+    select,
+    textarea {
+      flex: 1;
+      width: 100%;
+      padding: $inputs-padding;
+      border-radius: $inputs-radius;
+      background: $bg-color;
+      color: $primary-purple;
+      font: inherit;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    &--select {
+      position: relative;
+
+      select {
+        appearance: none;
+        cursor: pointer;
+        padding-right: 36px;
+      }
+    }
+
+    &--textarea {
+      align-items: flex-start;
+    }
   }
 }
 
-.questions {
-  display: flex;
-  flex-direction: column;
-  gap: $xs-gap;
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  width: 20px;
 }
 
-.questions__row {
-  display: flex;
-  gap: $xs-gap;
-
-  input {
-    flex: 1;
-    padding: $inputs-padding;
-    border-radius: $inputs-radius;
-    background: $bg-color;
-    color: $primary-purple;
-  }
-}
-
-.questions__btn {
+.icon-btn {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 3px;
+  background: transparent url('/imgs/delete.svg') no-repeat center;
+  background-size: 18px 18px;
   cursor: pointer;
-  padding: $secondary-btn-padding;
-  border-radius: $primary-radius;
-  background: $secondary-orange;
-  color: $primary-purple;
 
   &:hover:not(:disabled) {
-    background: $primary-orange;
+    background-color: rgba($secondary-orange, 0.6);
+    background-image: url('/imgs/delete-dark.svg');
   }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.35;
     cursor: default;
   }
 }
 
+.questions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.pill-btn {
+  justify-self: start;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: $secondary-btn-padding;
+  border-radius: $primary-radius;
+  background: rgba($primary-orange, 0.25);
+  color: $bg-color;
+  cursor: pointer;
+
+  img {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    background: rgba($primary-orange, 0.4);
+  }
+}
+
+@media (max-width: 860px) {
+  .survey,
+  .row {
+    flex-direction: column;
+  }
+
+  .questions {
+    grid-template-columns: 1fr;
+  }
 }

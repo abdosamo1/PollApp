@@ -1,0 +1,149 @@
+@use '../../../../styles/abstracts' as *;
+
+:host {
+  display: block;
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  border: none;
+
+  &__head {
+    @include flex-center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    @include standart-font-style;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  &__text {
+    padding: $inputs-padding;
+    border-radius: $inputs-radius;
+    background: $bg-color;
+    color: $primary-purple;
+    font: inherit;
+  }
+}
+
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__head {
+    @include flex-center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    @include standart-font-style;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input {
+      flex: 1;
+      padding: $inputs-padding;
+      border-radius: $inputs-radius;
+      background: $bg-color;
+      color: $primary-purple;
+      font: inherit;
+    }
+  }
+
+  &__label {
+    width: 18px;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+
+  input {
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    border: 1.5px solid white;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #fff;
+      background: #ffcfa199;
+    }
+
+    &:checked {
+      border: none;
+      background: $primary-orange url('/imgs/check.svg') no-repeat center;
+      background-size: 9px 9px;
+    }
+  }
+}
+
+.icon-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent url('/imgs/delete.svg') no-repeat center;
+  background-size: 18px 18px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($secondary-orange, 0.6);
+    background-image: url('/imgs/delete-dark.svg');
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+.link-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  background: transparent;
+  color: $bg-color;
+  cursor: pointer;
+
+  &__text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    img {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__line {
+    width: 117px;
+    height: 1px;
+  }
+}

@@ -1,6 +1,10 @@
 <app-home-intro (newSurvey)="modal.open()" />
-<app-surveys-ending-soon [surveys]="endingSoonSurveys" />
-<app-surveys-list [surveys]="allSurveys" />
+
+<section class="surveys">
+  <h2 class="surveys__title">Your surveys</h2>
+  <app-surveys-ending-soon [surveys]="endingSoonSurveys()" [loading]="loading()" />
+  <app-surveys-list [surveys]="allSurveys()" />
+</section>
 
 <app-modal #modal>
   <app-new-survey (created)="onSurveyCreated(modal)" (cancelled)="modal.close()" />

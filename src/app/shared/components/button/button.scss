@@ -27,6 +27,13 @@
   transition: background-color 0.15s ease;
   @include flex-center;
 
+  font-family: $font-ui;
+  font-weight: $fw-bold;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: center;
+
   &--primary , &--secondary{
     color: $primary-purple;
     background-color: $secondary-orange;

@@ -9,5 +9,6 @@ export interface Question {
   id: string;
   text: string;
   type: QuestionType;
-  options?: QuestionOption[]; 
+  /** Present for 'single-choice' / 'multiple-choice'. */
+  options?: QuestionOption[];
 }

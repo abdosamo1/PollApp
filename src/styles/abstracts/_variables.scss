@@ -1,6 +1,17 @@
 // Colors, spacing, breakpoints, etc.
 
 
+// fonts
+// -----------------------
+$font-body: 'Mulish', sans-serif;
+$font-display: 'Nerko One', sans-serif;
+$font-ui: 'Nokora', sans-serif;
+
+$fw-regular: 400;
+$fw-semibold: 600;
+$fw-bold: 700;
+
+
 // colors
 // -----------------------
 $primary-purple: #35273A;
@@ -34,6 +45,6 @@ $dropdown-menu-padding: 8px 4px;
 // -----------------------
 $primary-radius: 10px;
 $form-radius: 5px 100px 5px 5px;
-$main-card-radius: 0 80px 0 0;
-$secondary-card-radius: 5 50px 5px 5px;
+$main-card-radius: 5px 80px 5px 5px;
+$secondary-card-radius: 5px 50px 5px 5px;
 $inputs-radius: 5px 20px 5px 5px;

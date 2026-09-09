@@ -22,11 +22,11 @@
     @include flex-center-col;
     gap: 24px;
     align-items: flex-start;
-}
 
-h1 {
-    font-size: 100px;
-    font-weight: 400;
+    p {
+        font-size: 24px;
+        @include standart-font-style;
+    }
 }
 
 .img-container {

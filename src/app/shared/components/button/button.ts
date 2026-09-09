@@ -23,6 +23,7 @@ export class Button {
 
   @Output() clicked = new EventEmitter<void>();
 
+  /** Icon path for the current variant, or `undefined` if the variant has none. */
   get icon(): string | undefined {
     return VARIANT_ICONS[this.variant];
   }

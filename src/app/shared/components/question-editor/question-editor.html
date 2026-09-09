@@ -1,0 +1,64 @@
+<fieldset class="question" [formGroup]="group">
+  <div class="question__head">
+    <span class="question__title">{{ index + 1 }}. Question</span>
+    <button
+      type="button"
+      class="icon-btn"
+      title="Remove question"
+      aria-label="Remove question"
+      (click)="remove.emit()"
+      [disabled]="!removable"
+    ></button>
+  </div>
+
+  <input
+    [id]="'question-' + index + '-text'"
+    [name]="'question-' + index + '-text'"
+    type="text"
+    class="question__text"
+    formControlName="text"
+    placeholder="Which date would work best for you?"
+  />
+
+  <div class="answers">
+    <div class="answers__head">
+      <span class="answers__title">Answers</span>
+      <label class="checkbox" [for]="'question-' + index + '-multiple'">
+        <input
+          [id]="'question-' + index + '-multiple'"
+          [name]="'question-' + index + '-multiple'"
+          type="checkbox"
+          formControlName="allowMultiple"
+        />
+        <span>Allow multiple answers</span>
+      </label>
+    </div>
+
+    <div class="answers__list" formArrayName="answers">
+      @for (answer of answers.controls; track answer; let a = $index) {
+        <div class="answers__row">
+          <label class="answers__label" [for]="'question-' + index + '-answer-' + a">{{ answerLabel(a) }}.</label>
+          <input
+            [id]="'question-' + index + '-answer-' + a"
+            [name]="'question-' + index + '-answer-' + a"
+            type="text"
+            [formControlName]="a"
+          />
+          <button
+            type="button"
+            class="icon-btn"
+            title="Remove answer"
+            aria-label="Remove answer"
+            (click)="removeAnswer(a)"
+            [disabled]="answers.length === 2"
+          ></button>
+        </div>
+      }
+    </div>
+
+    <button type="button" class="link-btn" (click)="addAnswer()">
+      <span class="link-btn__text">Add answer <img src="/imgs/add_circle.svg" alt="" /></span>
+      <img class="link-btn__line" src="/imgs/line.svg" alt="" />
+    </button>
+  </div>
+</fieldset>

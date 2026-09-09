@@ -1,48 +1,77 @@
 <form class="new-survey" [formGroup]="newForm" (ngSubmit)="onSubmit()">
-  <div class="new-survey__head">
-    <div class="new-survey__title">
+  <header class="new-survey__head">
+    <div class="new-survey__heading">
       <span class="draft">Draft</span>
       <h2>Create new survey</h2>
     </div>
     <app-button variant="tertiary" (clicked)="cancelled.emit()">Cancel</app-button>
-  </div>
-  
-  <label class="field">
-    <span>Survey name</span>
-    <input type="text" formControlName="title" />
-  </label>
+  </header>
 
-  <label class="field">
-    <span>Category</span>
-    <input type="text" formControlName="category" />
-  </label>
+  <div class="new-survey__panel">
+    <div class="survey">
+      <div class="survey__basics">
+        <label class="field" for="survey-title">
+          <span class="field__label">Survey name</span>
+          <span class="field__control">
+            <input id="survey-title" name="title" type="text" formControlName="title" />
+            <button type="button" class="icon-btn" title="Clear" aria-label="Clear" (click)="clearField('title')"></button>
+          </span>
+        </label>
 
-  <label class="field">
-    <span>Ends at</span>
-    <input type="date" formControlName="endsAt" />
-  </label>
+        <div class="row">
+          <label class="field" for="survey-ends-at">
+            <span class="field__label">Set end date <em>(optional)</em></span>
+            <span class="field__control">
+              <input id="survey-ends-at" name="endsAt" type="date" formControlName="endsAt" />
+              <button type="button" class="icon-btn" title="Clear" aria-label="Clear" (click)="clearField('endsAt')"></button>
+            </span>
+          </label>
 
-  <div class="questions" formArrayName="questions">
-    <span class="questions__label">Questions</span>
-
-    @for (question of questions.controls; track $index) {
-      <div class="questions__row">
-        <input type="text" [formControlName]="$index" placeholder="Question {{ $index + 1 }}" />
-        <button
-          type="button"
-          class="questions__btn"
-          (click)="removeQuestion($index)"
-          [disabled]="questions.length === 1"
-        >
-          Remove
-        </button>
+          <label class="field" for="survey-category">
+            <span class="field__label">Choose category</span>
+            <span class="field__control field__control--select">
+              <select id="survey-category" name="category" formControlName="category">
+                <option value="" disabled>Choose category</option>
+                @for (category of categories; track category) {
+                  <option [value]="category">{{ category }}</option>
+                }
+              </select>
+              <img class="select-arrow" src="/imgs/arrow_drop_down.svg" alt="" />
+            </span>
+          </label>
+        </div>
       </div>
-    }
 
-    <button type="button" class="questions__btn" (click)="addQuestion()">Add question</button>
+      <label class="field survey__description" for="survey-description">
+        <span class="field__label">Describing text <em>(optional)</em></span>
+        <span class="field__control field__control--textarea">
+          <textarea id="survey-description" name="description" rows="5" formControlName="description"></textarea>
+          <button type="button" class="icon-btn" title="Clear" aria-label="Clear" (click)="clearField('description')"></button>
+        </span>
+      </label>
+    </div>
+
+    <div class="questions">
+      @for (question of questions.controls; track question; let i = $index) {
+        <app-question-editor
+          [group]="question"
+          [index]="i"
+          [removable]="questions.length > 1"
+          (remove)="removeQuestion(i)"
+        />
+      }
+
+      <button type="button" class="pill-btn" (click)="addQuestion()">
+        Add next question <img src="/imgs/add_circle.svg" alt="" />
+      </button>
+    </div>
   </div>
 
-  <div class="new-survey__action">
+  @if (error) {
+    <p class="new-survey__error">{{ error }}</p>
+  }
+
+  <footer class="new-survey__foot">
     <app-button type="submit" variant="secondary" [disabled]="submitting">Publish</app-button>
-  </div>
+  </footer>
 </form>

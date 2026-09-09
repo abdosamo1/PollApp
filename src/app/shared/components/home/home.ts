@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, computed, signal } from '@angular/core';
 import { HomeIntro } from '../home-intro/home-intro';
 import { SurveysList } from '../surveys-list/surveys-list';
 import { SurveysEndingSoon } from '../surveys-ending-soon/surveys-ending-soon';
@@ -14,22 +14,39 @@ import { SurveyService } from '../../services/survey.service';
   templateUrl: './home.html',
 })
 export class Home implements OnInit {
-  allSurveys: Survey[] = [];
+  readonly allSurveys = signal<Survey[]>([]);
+  readonly loading = signal(true);
 
-  get endingSoonSurveys(): Survey[] {
-    return [...this.allSurveys]
+  /** The three surveys with the nearest end date, soonest first. */
+  readonly endingSoonSurveys = computed(() =>
+    this.allSurveys()
+      .filter((s): s is Survey & { endsInDays: number } => s.endsInDays !== null)
       .sort((a, b) => a.endsInDays - b.endsInDays)
-      .slice(0, 3);
-  }
+      .slice(0, 3),
+  );
 
   constructor(private surveyService: SurveyService) {}
 
-  async ngOnInit() {
-    this.allSurveys = await this.surveyService.getAll();
+  /** Loads the survey list once the component is initialised. */
+  ngOnInit() {
+    this.loadSurveys();
   }
 
-  async onSurveyCreated(modal: Modal) {
+  /** Closes the create-survey modal and refreshes the list. */
+  onSurveyCreated(modal: Modal) {
     modal.close();
-    this.allSurveys = await this.surveyService.getAll();
+    this.loadSurveys();
+  }
+
+  /** Fetches all surveys into `allSurveys`, toggling `loading` around the request. */
+  private async loadSurveys() {
+    this.loading.set(true);
+    try {
+      this.allSurveys.set(await this.surveyService.getAll());
+    } catch (err) {
+      console.error('Failed to load surveys', err);
+    } finally {
+      this.loading.set(false);
+    }
   }
 }

@@ -11,6 +11,7 @@ export class Header {
   path = '';
   btn_text: string = 'Create Survey';
 
+  /** Placeholder handler for the header's "Create Survey" action. */
   onCreateSurvey() {
     // TODO: navigate to the create-survey route
   }

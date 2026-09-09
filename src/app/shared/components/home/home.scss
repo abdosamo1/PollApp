@@ -9,3 +9,18 @@
     padding: $content-padding;
     padding-top: 177px;
 }
+
+.surveys {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 100%;
+    margin-top: 96px;
+
+    &__title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+    }
+}
