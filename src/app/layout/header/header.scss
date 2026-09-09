@@ -1,0 +1,20 @@
+@use '../../../styles/abstracts' as *;
+
+:host {
+  @include flex-center;
+
+  position: fixed;
+  left:0;
+  right: 0;
+  top: 0;
+  z-index: 10;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: $content-padding;
+  background-color: transparent;
+}
+
+.app-logo {
+  height: 46px;
+}

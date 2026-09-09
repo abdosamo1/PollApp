@@ -1,0 +1,85 @@
+@use '../../../../styles/abstracts' as *;
+
+.new-survey {
+  @include flex-center-col;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 40px 54px;
+  background: $primary-purple;
+  border-radius: $form-radius;
+  height: 100%;
+
+  &__head{
+    @include flex-center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__action {
+    width: 100%;
+    @include flex-center;
+    justify-content: flex-end;
+}
+
+.draft {
+  padding: 3px 12px 3px 8px;
+  border-radius: 0 14px 0 0;
+  background-color: $secondary-orange;
+  color: $primary-purple;
+
+}
+
+.new-survey__title {
+  margin-bottom: $xs-gap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $xs-gap;
+
+  input {
+    padding: $inputs-padding;
+    border-radius: $inputs-radius;
+    background: $bg-color;
+    color: $primary-purple;
+  }
+}
+
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: $xs-gap;
+}
+
+.questions__row {
+  display: flex;
+  gap: $xs-gap;
+
+  input {
+    flex: 1;
+    padding: $inputs-padding;
+    border-radius: $inputs-radius;
+    background: $bg-color;
+    color: $primary-purple;
+  }
+}
+
+.questions__btn {
+  cursor: pointer;
+  padding: $secondary-btn-padding;
+  border-radius: $primary-radius;
+  background: $secondary-orange;
+  color: $primary-purple;
+
+  &:hover:not(:disabled) {
+    background: $primary-orange;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+}

@@ -1,0 +1,39 @@
+@use '../../../../styles/abstracts' as *;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.head {
+    @include flex-center;
+    gap: 32px;
+    width: 100%;
+}
+
+.headder-container {
+    @include flex-center-col;
+    @include full-place;
+    align-items: flex-start;
+    gap: $primary-gap;
+}
+
+.headder-texts{
+    @include flex-center-col;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+h1 {
+    font-size: 100px;
+    font-weight: 400;
+}
+
+.img-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 50%;
+    height: 100%;
+}

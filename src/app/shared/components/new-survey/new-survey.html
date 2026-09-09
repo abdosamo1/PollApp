@@ -1,0 +1,48 @@
+<form class="new-survey" [formGroup]="newForm" (ngSubmit)="onSubmit()">
+  <div class="new-survey__head">
+    <div class="new-survey__title">
+      <span class="draft">Draft</span>
+      <h2>Create new survey</h2>
+    </div>
+    <app-button variant="tertiary" (clicked)="cancelled.emit()">Cancel</app-button>
+  </div>
+  
+  <label class="field">
+    <span>Survey name</span>
+    <input type="text" formControlName="title" />
+  </label>
+
+  <label class="field">
+    <span>Category</span>
+    <input type="text" formControlName="category" />
+  </label>
+
+  <label class="field">
+    <span>Ends at</span>
+    <input type="date" formControlName="endsAt" />
+  </label>
+
+  <div class="questions" formArrayName="questions">
+    <span class="questions__label">Questions</span>
+
+    @for (question of questions.controls; track $index) {
+      <div class="questions__row">
+        <input type="text" [formControlName]="$index" placeholder="Question {{ $index + 1 }}" />
+        <button
+          type="button"
+          class="questions__btn"
+          (click)="removeQuestion($index)"
+          [disabled]="questions.length === 1"
+        >
+          Remove
+        </button>
+      </div>
+    }
+
+    <button type="button" class="questions__btn" (click)="addQuestion()">Add question</button>
+  </div>
+
+  <div class="new-survey__action">
+    <app-button type="submit" variant="secondary" [disabled]="submitting">Publish</app-button>
+  </div>
+</form>

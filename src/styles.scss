@@ -1,3 +1,7 @@
+@use 'styles/main.scss' as *;
 
-@use 'styles/abstracts';
-@use 'styles/base';
+app-root {
+    @include flex-center-col;
+    @include full-place;
+    justify-content: flex-start;
+}

@@ -1,0 +1,11 @@
+@use '../../../../styles/abstracts' as *;
+
+:host{
+    @include flex-center-col;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 100vh;
+    background: $primary-purple;
+    padding: $content-padding;
+    padding-top: 177px;
+}

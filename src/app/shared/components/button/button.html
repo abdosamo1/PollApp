@@ -1,0 +1,12 @@
+<button
+  class="btn"
+  [class]="'btn--' + variant + ' btn--' + size"
+  [type]="type"
+  [disabled]="disabled"
+  (click)="clicked.emit()"
+>
+  <ng-content />
+  @if (icon) {
+    <span class="icon-slot"><img [src]="icon" alt="" /></span>
+  }
+</button>

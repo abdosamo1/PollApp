@@ -1,0 +1,56 @@
+@use '../../../../styles/abstracts' as *;
+
+.icon-slot {
+  display: inline-flex;
+  align-items: center;
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  transition: width 0.2s ease, margin-left 0.2s ease;
+
+  img {
+    height: 16px;
+    width: 16px;
+  }
+}
+
+:host(:hover) .icon-slot,
+.btn--tertiary .icon-slot {
+  width: 16px;
+  margin-left: 10px;
+}
+
+.btn {
+  border: none;
+  cursor: pointer;
+  border-radius: $primary-radius;
+  transition: background-color 0.15s ease;
+  @include flex-center;
+
+  &--primary , &--secondary{
+    color: $primary-purple;
+    background-color: $secondary-orange;
+
+    &:hover:not(:disabled) {
+      background-color: $primary-orange;
+    }
+  }
+
+  &--tertiary {
+    background-color: rgba($primary-orange, 0.3);
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: rgba($primary-orange, 0.6);
+    }
+  }
+
+  // sizes
+  &--sm {
+    padding: $secondary-btn-padding;
+  }
+
+  &--md {
+    padding: $primary-btn-padding;
+  }
+}

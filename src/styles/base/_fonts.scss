@@ -17,8 +17,22 @@
 }
 
 @font-face {
+  font-family: 'Nokora';
+  font-style: normal;
+  font-weight: normal;
+  src: url('/fonts/nokora-khmer-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nokora';
+  font-style: normal;
+  font-weight: normal;
+  src: url('/fonts/nokora-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
   font-family: 'Nerko One';
+  font-style: normal;
+  font-weight: normal;
   src: url('/fonts/NerkoOne-Regular.woff') format('woff');
-  font-weight: 400;
-  font-display: swap;
 }

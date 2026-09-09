@@ -1,0 +1,7 @@
+<app-home-intro (newSurvey)="modal.open()" />
+<app-surveys-ending-soon [surveys]="endingSoonSurveys" />
+<app-surveys-list [surveys]="allSurveys" />
+
+<app-modal #modal>
+  <app-new-survey (created)="onSurveyCreated(modal)" (cancelled)="modal.close()" />
+</app-modal>

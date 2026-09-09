@@ -1,1 +1,12 @@
-<p>header works!</p>
+<img
+  [src]="path === '' ? '/imgs/icon.png' : '/imgs/dark-icon.png'"
+  alt="header-image"
+  class="app-logo"
+/>
+
+@if (path === 'survey-view') {
+  <app-button variant="primary" (clicked)="onCreateSurvey()">
+    {{ btn_text }}
+  </app-button>
+}
+
