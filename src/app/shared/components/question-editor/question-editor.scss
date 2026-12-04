@@ -11,6 +11,10 @@
   padding: 0;
   border: none;
 
+  &__text:focus {
+        background: #FEE9D4;
+      }
+
   &__head {
     @include flex-center;
     justify-content: space-between;
@@ -63,6 +67,10 @@
       background: $bg-color;
       color: $primary-purple;
       font: inherit;
+
+      &:focus {
+        background: #FEE9D4;
+      }
     }
   }
 
@@ -125,25 +133,58 @@
   align-self: flex-start;
   display: inline-flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 0;
+  align-items: flex-start;
+  width: 146px;
+  margin-left: 26px;
+  padding: 8px 12px;
   background: transparent;
   color: $bg-color;
+  font-family: $font-ui;
+  font-size: 16px;
+  font-weight: $fw-bold;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(250, 245, 254, 0.2);
+  }
 
   &__text {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+  }
 
-    img {
-      width: 16px;
-      height: 16px;
-    }
+  &__icon {
+    @include flex-center;
+    width: 24px;
+    height: 24px;
   }
 
   &__line {
     width: 117px;
     height: 1px;
+  }
+}
+
+@media (max-width: 720px) {
+  .answers__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'label remove'
+      'input input';
+
+    .answers__label {
+      grid-area: label;
+    }
+
+    .icon-btn {
+      grid-area: remove;
+    }
+
+    input {
+      grid-area: input;
+    }
   }
 }

@@ -17,6 +17,7 @@ function toSurvey(row: SurveyRow): Survey {
     category: row.category,
     title: row.title,
     description: row.description ?? null,
+    endsAt: row.ends_at ?? null,
     endsInDays: row.ends_at
       ? Math.ceil((new Date(row.ends_at).getTime() - Date.now()) / DAY_MS)
       : null,
@@ -57,6 +58,21 @@ export class SurveyService {
     return (data as SurveyRow[]).map(toSurvey);
   }
 
+  /**
+   * Calls `callback` whenever a survey is inserted, updated or deleted (needs Realtime
+   * enabled for the `surveys` table). Returns a function that stops listening.
+   */
+  onChange(callback: () => void): () => void {
+    const channel = supabase
+      .channel('surveys-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'surveys' }, callback)
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }
+
   /** Returns the `limit` surveys with an end date, soonest first. */
   async getEndingSoon(limit = 3): Promise<Survey[]> {
     const { data, error } = await supabase
@@ -92,6 +108,36 @@ export class SurveyService {
 
     if (error) throw error;
     return toSurvey(data as SurveyRow);
+  }
+
+  /** Returns the answer sets of every response stored for a survey. */
+  async getAnswers(surveyId: number): Promise<QuestionAnswer[][]> {
+    const { data, error } = await supabase
+      .from('responses')
+      .select('answers')
+      .eq('survey_id', surveyId);
+
+    if (error) throw error;
+    return (data as { answers: QuestionAnswer[] }[]).map((row) => row.answers ?? []);
+  }
+
+  /**
+   * Calls `callback` whenever a response for `surveyId` is inserted, updated or deleted
+   * (needs Realtime enabled for the `responses` table). Returns a function that stops listening.
+   */
+  onResponsesChange(surveyId: number, callback: () => void): () => void {
+    const channel = supabase
+      .channel(`responses-${surveyId}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'responses', filter: `survey_id=eq.${surveyId}` },
+        callback,
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }
 
   /** Stores one participant's answers for a survey. */

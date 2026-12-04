@@ -1,0 +1,112 @@
+@if (loading()) {
+  <p class="status">Loading survey…</p>
+} @else if (notFound() || !survey()) {
+  <p class="status">Survey not found. <a routerLink="/">Back to all surveys</a></p>
+} @else {
+  @let s = survey()!;
+  <div class="layout">
+    <section class="survey">
+      <header class="survey__head">
+        <div class="survey__top">
+          <span class="survey__badge">{{ closed() ? 'Closed' : 'Published' }}</span>
+          <a class="survey__close mobile-only" routerLink="/" aria-label="Back to home">
+            <img src="/imgs/close-small-dark.svg" alt="" />
+          </a>
+        </div>
+        <div class="survey__meta">
+          <span>
+            @if (s.endsAt) {
+              Ends on {{ s.endsAt | date: 'dd.MM.yyyy' }}
+            }
+          </span>
+          <span>Category: {{ s.category }}</span>
+        </div>
+        <h1 class="survey__title">{{ s.title }}</h1>
+        @if (s.description) {
+          <p class="survey__description">{{ s.description }}</p>
+        }
+      </header>
+
+      <div class="questions">
+        @for (q of questions(); track q.id; let i = $index) {
+          @let multiple = q.type === 'multiple-choice';
+          <fieldset class="question">
+            <legend class="question__title">
+              <span class="question__num">{{ i + 1 }}.</span>
+              <span>{{ q.text }}</span>
+            </legend>
+            @if (multiple) {
+              <p class="question__hint">More than one answers are possible.</p>
+            }
+            <div class="question__options">
+            @for (o of q.options; track o.id; let j = $index) {
+              <label class="option">
+                <input
+                  [type]="multiple ? 'checkbox' : 'radio'"
+                  [name]="q.id"
+                  [checked]="isSelected(q.id, o.id)"
+                  [disabled]="closed() || submitted()"
+                  (change)="toggle(q.id, o.id, multiple)"
+                />
+                <span class="option__text">
+                  <b>{{ optionLabel(j) }}.</b>
+                  <span>{{ o.text }}</span>
+                </span>
+              </label>
+            }
+            </div>  
+          </fieldset>
+        }
+      </div>
+
+      <footer class="survey__foot">
+        @if (submitted()) {
+          <p class="survey__thanks">Thanks for taking part!</p>
+        } @else {
+          <app-button class="icon-on-mobile" variant="secondary" size="sm" [disabled]="!canSubmit()" (clicked)="submit()">
+            <span class="desktop-only">Complete survey</span>
+            <span class="mobile-only">Complete</span>
+          </app-button>
+        }
+      </footer>
+    </section>
+
+    <aside class="results" [class.results--collapsed]="!resultsOpen()">
+      <button
+        type="button"
+        class="results__toggle mobile-only"
+        [class.results__toggle--open]="resultsOpen()"
+        [attr.aria-expanded]="resultsOpen()"
+        (click)="resultsOpen.set(!resultsOpen())"
+      >
+        <span class="results__labels">
+          <span class="results__label" [class.results__label--visible]="resultsOpen()">Close results</span>
+          <span class="results__label" [class.results__label--visible]="!resultsOpen()">Show results</span>
+        </span>
+        <img src="/imgs/arrow_drop_down_dark.svg" alt="" />
+      </button>
+      <div class="results__content">
+        <h2 class="results__title">Survey results <span>LIVE</span></h2>
+        @if (responses().length === 0) {
+          <p class="results__intro">Results will be shown here after participants complete the survey.</p>
+          <p class="results__empty">There are no answers yet.</p>
+        } @else {
+          @for (r of results(); track r.id; let i = $index) {
+            <div class="result">
+              <h3 class="result__question">{{ i + 1 }}. {{ r.text }}</h3>
+              <div class="result__options">
+                @for (o of r.options; track o.id) {
+                  <div class="bar">
+                    <span class="bar__label">{{ o.label }}</span>
+                    <span class="bar__track"><span class="bar__fill" [style.width.%]="o.percent"></span></span>
+                    <span class="bar__percent">{{ o.percent }}%</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </aside>
+  </div>
+}

@@ -1,4 +1,11 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  OnDestroy,
+  Output,
+  ViewChild,
+} from '@angular/core';
 
 @Component({
   selector: 'app-modal',
@@ -6,15 +13,19 @@ import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular
   styleUrl: './modal.scss',
   templateUrl: './modal.html',
 })
-export class Modal {
+export class Modal implements OnDestroy {
   @ViewChild('dialog', { static: true })
   private dialogRef!: ElementRef<HTMLDialogElement>;
 
   /** Fires whenever the dialog closes — backdrop click, Esc, or close(). */
   @Output() closed = new EventEmitter<void>();
 
-  /** Opens the dialog as a modal overlay. */
+  private previousBodyOverflow = '';
+
+  /** Opens the dialog as a modal overlay and locks background scrolling. */
   open(): void {
+    this.previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     this.dialogRef.nativeElement.showModal();
   }
 
@@ -23,15 +34,16 @@ export class Modal {
     this.dialogRef.nativeElement.close();
   }
 
-  /** Native `<dialog>` close handler — re-emits it as `closed`. */
+  /** Native `<dialog>` close handler — restores scrolling and re-emits as `closed`. */
   onNativeClose(): void {
+    document.body.style.overflow = this.previousBodyOverflow;
     this.closed.emit();
   }
 
-  /** Closes the dialog when the click landed on the backdrop, not the content. */
-  onBackdropClick(event: MouseEvent): void {
-    if (event.target === this.dialogRef.nativeElement) {
-      this.close();
+  /** Safety net: restore scrolling if the modal is destroyed while open. */
+  ngOnDestroy(): void {
+    if (this.dialogRef.nativeElement.open) {
+      document.body.style.overflow = this.previousBodyOverflow;
     }
   }
 }

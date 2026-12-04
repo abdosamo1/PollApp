@@ -17,3 +17,18 @@
 .app-logo {
   height: 46px;
 }
+
+.app-logo-link {
+  display: block;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  :host {
+    padding: 48px 16px;
+  }
+
+  app-button {
+    display: none;
+  }
+}

@@ -1,0 +1,10 @@
+<!-- autofocus: focus the dialog (already in place), not the close button that is still sliding in off-screen. -->
+<dialog #dialog class="overlay" autofocus (close)="closed.emit()" (keydown.escape)="onEscape($event)">
+  <div class="overlay__dim" aria-hidden="true"></div>
+  <div class="overlay__box" role="alert">
+    <p class="overlay__text"><ng-content /></p>
+    <button type="button" class="overlay__close" aria-label="Close" (click)="close()">
+      <img src="/imgs/close-dark.svg" alt="" width="24" height="24" />
+    </button>
+  </div>
+</dialog>

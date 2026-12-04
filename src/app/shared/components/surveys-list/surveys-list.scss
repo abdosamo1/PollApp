@@ -1,0 +1,158 @@
+@use '../../../../styles/abstracts' as *;
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__toolbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__filters {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__sort {
+    width: 206px;
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 32px;
+    // Three rows (3 × 100px + 2 × 16px gaps) are visible, the rest scrolls.
+    min-height: 332px;
+    max-height: 332px;
+    align-content: start;
+    overflow-y: auto;
+    padding-right: 16px;
+
+    // Chrome ignores ::-webkit-scrollbar once scrollbar-color is set (and then
+    // shows the arrow buttons), so the standard properties are Firefox-only.
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-width: thin;
+      scrollbar-color: $secondary-orange transparent;
+    }
+
+    &::-webkit-scrollbar {
+      width: 8px;
+      height: 64px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $secondary-orange;
+      border-radius: 4px;
+    }
+
+    &::-webkit-scrollbar-button {
+      display: none;
+    }
+  }
+
+  &__empty {
+    grid-column: 1 / -1;
+    opacity: 0.7;
+  }
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: none;
+  background: $popup-bg-color;
+  color: $primary-purple;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: $secondary-orange;
+  }
+
+  &--selected,
+  &--selected:hover {
+    background: $primary-orange;
+  }
+}
+
+.item {
+  display: flex;
+  cursor: pointer;
+  text-decoration: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 100px;
+  padding: 12px 20px;
+  background: rgba(217, 217, 217, 0.08);
+  border-radius: 5px 50px 5px 5px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba(217, 217, 217, 0.16);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__category {
+    font-size: 16px;
+    color: $secondary-orange;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 100%;
+    color: white;
+  }
+
+  &__badge {
+    align-self: flex-end;
+    padding: 3px 6px;
+    border-radius: 0 14px 0 0;
+    background: $secondary-orange;
+    font-size: 14px;
+    color: #221227;
+  }
+}
+
+@media (max-width: 860px) {
+  .list__items {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .list {
+    gap: 24px;
+
+    &__toolbar {
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    &__items {
+      max-height: none;
+      overflow-y: visible;
+      padding-right: 0;
+    }
+  }
+}

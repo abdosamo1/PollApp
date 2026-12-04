@@ -1,10 +1,10 @@
 export const SURVEY_CATEGORIES = [
-  'Team activities',
+  'Team Activities',
   'Health & Wellness',
   'Gaming & Entertainment',
-  'Healthy Lifestyle',
-  'Workplace Culture',
-  'Other',
+  'Education & Learning',
+  'Lifestyle & Preferences',
+  'Technology & Innovation',
 ] as const;
 
 export type SurveyCategory = (typeof SURVEY_CATEGORIES)[number];

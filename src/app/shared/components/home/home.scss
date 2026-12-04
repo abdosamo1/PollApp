@@ -24,3 +24,19 @@
         gap: 24px;
     }
 }
+
+@media (max-width: 720px) {
+    :host {
+        padding: 148px 16px 48px;
+    }
+
+    .surveys {
+        margin-top: 80px;
+
+        &__title {
+            font-size: 54px;
+            font-weight: 400;
+            text-align: center;
+        }
+    }
+}

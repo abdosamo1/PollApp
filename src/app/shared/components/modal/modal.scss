@@ -5,10 +5,17 @@
 }
 
 .modal__body {
-  min-height: 100dvh;
+  overflow-x: clip;
+  min-height: 100%;
   padding: 72px 109px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
+}
+
+@media (max-width: 720px) {
+  .modal__body {
+    padding: 48px 0;
+  }
 }

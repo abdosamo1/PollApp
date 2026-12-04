@@ -34,7 +34,8 @@
   letter-spacing: 0;
   text-align: center;
 
-  &--primary , &--secondary{
+  &--primary,
+  &--secondary {
     color: $primary-purple;
     background-color: $secondary-orange;
 
@@ -55,9 +56,35 @@
   // sizes
   &--sm {
     padding: $secondary-btn-padding;
+    font-size: 16px;
   }
 
   &--md {
     padding: $primary-btn-padding;
   }
+}
+
+@media (max-width: 720px) {
+  :host(.icon-on-mobile) .icon-slot {
+    width: 16px;
+    margin-left: 10px;
+  }
+
+  .btn--sm {
+    padding: 12px 18px;
+    background-color: $primary-orange;
+  }
+
+  :host(.icon-only-on-mobile) .icon-slot {
+    margin-left: 0;
+  }
+
+  :host(.dark-on-mobile) .btn--primary {
+    background-color: $primary-orange;
+  }
+
+  :host(.new-survey__cancel) .icon-slot {
+    margin-left: 0 !important;
+  }
+
 }

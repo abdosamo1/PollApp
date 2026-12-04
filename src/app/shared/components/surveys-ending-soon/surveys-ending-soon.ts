@@ -1,8 +1,9 @@
 import { Component, Input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Survey } from '../../interfaces/survey-interface';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-surveys-ending-soon',
   styleUrl: './surveys-ending-soon.scss',
   templateUrl: './surveys-ending-soon.html',

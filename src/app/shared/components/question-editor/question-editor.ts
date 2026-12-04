@@ -26,6 +26,25 @@ export class QuestionEditor {
     return String.fromCharCode(65 + index);
   }
 
+  /** True while the question text and every answer field are empty (disables Q1's clear icon). */
+  get isEmpty(): boolean {
+    const { text, answers } = this.group.getRawValue();
+    return !text && answers.every((answer) => !answer);
+  }
+
+  /**
+   * Delete icon next to the question title. Question 1 can never be removed, so there it
+   * only empties the text of every input (question + answers); other questions are removed.
+   */
+  onDelete(): void {
+    if (this.index === 0) {
+      this.group.controls.text.setValue('');
+      this.answers.controls.forEach((answer) => answer.setValue(''));
+      return;
+    }
+    this.remove.emit();
+  }
+
   /** Appends an empty answer control. */
   addAnswer(): void {
     this.answers.push(createAnswerControl());

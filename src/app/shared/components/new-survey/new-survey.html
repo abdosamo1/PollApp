@@ -4,7 +4,9 @@
       <span class="draft">Draft</span>
       <h2>Create new survey</h2>
     </div>
-    <app-button variant="tertiary" (clicked)="cancelled.emit()">Cancel</app-button>
+    <app-button class="new-survey__cancel icon-only-on-mobile" variant="tertiary" (clicked)="onCancel()">
+      <span class="desktop-only">Cancel</span>
+    </app-button>
   </header>
 
   <div class="new-survey__panel">
@@ -22,23 +24,30 @@
           <label class="field" for="survey-ends-at">
             <span class="field__label">Set end date <em>(optional)</em></span>
             <span class="field__control">
-              <input id="survey-ends-at" name="endsAt" type="date" formControlName="endsAt" />
+              <input
+                id="survey-ends-at"
+                name="endsAt"
+                type="text"
+                inputmode="numeric"
+                placeholder="DD.MM.YYYY"
+                formControlName="endsAt"
+              />
               <button type="button" class="icon-btn" title="Clear" aria-label="Clear" (click)="clearField('endsAt')"></button>
             </span>
+            @if (newForm.controls.endsAt.touched && newForm.controls.endsAt.invalid) {
+              <span class="field__error">
+                @if (newForm.controls.endsAt.hasError('dateFormat')) {
+                  Use the format DD.MM.YYYY
+                } @else {
+                  Pick a date in the future
+                }
+              </span>
+            }
           </label>
 
-          <label class="field" for="survey-category">
-            <span class="field__label">Choose category</span>
-            <span class="field__control field__control--select">
-              <select id="survey-category" name="category" formControlName="category">
-                <option value="" disabled>Choose category</option>
-                @for (category of categories; track category) {
-                  <option [value]="category">{{ category }}</option>
-                }
-              </select>
-              <img class="select-arrow" src="/imgs/arrow_drop_down.svg" alt="" />
-            </span>
-          </label>
+          <div class="field">
+            <app-category-select formControlName="category" [options]="categories" />
+          </div>
         </div>
       </div>
 
@@ -72,6 +81,14 @@
   }
 
   <footer class="new-survey__foot">
-    <app-button type="submit" variant="secondary" [disabled]="submitting">Publish</app-button>
+    <app-button class="icon-on-mobile" type="submit" variant="secondary" [disabled]="submitting || publishedId !== null">Publish</app-button>
+
+    <app-notice-overlay #requiredNotice class="notice">
+      Please fill in all required fields before publishing<span class="mob-only">!</span>
+    </app-notice-overlay>
+
+    <app-notice-overlay #publishedNotice class="notice" (closed)="onPublishedClosed()">
+      Your survey is now published<span class="mob-only">!</span>
+    </app-notice-overlay>
   </footer>
 </form>

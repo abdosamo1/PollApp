@@ -6,6 +6,6 @@
   <app-surveys-list [surveys]="allSurveys()" />
 </section>
 
-<app-modal #modal>
-  <app-new-survey (created)="onSurveyCreated(modal)" (cancelled)="modal.close()" />
+<app-modal #modal (closed)="newSurvey.onPublishedClosed()">
+  <app-new-survey #newSurvey (created)="onSurveyCreated(modal, $event)" (cancelled)="modal.close()" />
 </app-modal>

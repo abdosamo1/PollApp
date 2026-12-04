@@ -1,12 +1,13 @@
-<img
-  [src]="path === '' ? '/imgs/icon.png' : '/imgs/dark-icon.png'"
-  alt="header-image"
-  class="app-logo"
-/>
+@if (isHome()) {
+  <img src="/imgs/icon.png" alt="header-image" class="app-logo" />
+} @else {
+  <a routerLink="/" class="app-logo-link" aria-label="Go to home">
+    <img src="/imgs/dark-icon.png" alt="header-image" class="app-logo" />
+  </a>
+}
 
-@if (path === 'survey-view') {
+@if (isSurveyView()) {
   <app-button variant="primary" (clicked)="onCreateSurvey()">
     {{ btn_text }}
   </app-button>
 }
-

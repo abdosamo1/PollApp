@@ -28,6 +28,8 @@
 
 .card {
   display: flex;
+  cursor: pointer;
+  text-decoration: none;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
@@ -35,6 +37,15 @@
   padding: 24px;
   background: $bg-color;
   border-radius: $main-card-radius;
+  transition: background-color 0.2s ease;
+
+  &:not(.card--skeleton):hover {
+    background: #f4e9fb;
+
+    .card__badge {
+      background: $primary-orange;
+    }
+  }
 
   &--skeleton {
     background: rgba(255, 255, 255, 0.06);
@@ -61,11 +72,12 @@
 
   &__badge {
     align-self: flex-start;
-    padding: 4px 10px;
-    border-radius: 6px;
+    padding: 3px 6px;
+    border-radius: 0 14px 0 0;
     background: $secondary-orange;
-    font-size: 13px;
+    font-size: 14px;
     color: $primary-purple;
+    transition: background-color 0.2s ease;
   }
 }
 
@@ -82,5 +94,29 @@
 @media (max-width: 860px) {
   .ending-soon__list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .ending-soon {
+    gap: 16px;
+
+    &__list {
+      display: flex;
+      gap: 16px;
+      margin-right: -16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-right: 16px;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  .card {
+    flex: 0 0 250px;
+    min-height: 233px;
   }
 }

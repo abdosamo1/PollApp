@@ -4,10 +4,10 @@
     <button
       type="button"
       class="icon-btn"
-      title="Remove question"
-      aria-label="Remove question"
-      (click)="remove.emit()"
-      [disabled]="!removable"
+      [title]="index === 0 ? 'Clear question' : 'Remove question'"
+      [attr.aria-label]="index === 0 ? 'Clear question' : 'Remove question'"
+      (click)="onDelete()"
+      [disabled]="index === 0 && isEmpty"
     ></button>
   </div>
 
@@ -17,7 +17,6 @@
     type="text"
     class="question__text"
     formControlName="text"
-    placeholder="Which date would work best for you?"
   />
 
   <div class="answers">
@@ -57,7 +56,10 @@
     </div>
 
     <button type="button" class="link-btn" (click)="addAnswer()">
-      <span class="link-btn__text">Add answer <img src="/imgs/add_circle.svg" alt="" /></span>
+      <span class="link-btn__text">
+        Add answer
+        <span class="link-btn__icon"><img src="/imgs/add_circle.svg" alt="" width="16" height="16" /></span>
+      </span>
       <img class="link-btn__line" src="/imgs/line.svg" alt="" />
     </button>
   </div>

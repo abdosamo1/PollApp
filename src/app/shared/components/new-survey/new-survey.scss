@@ -38,8 +38,21 @@
 
   &__foot {
     @include flex-center;
+    position: relative;
     width: 100%;
     justify-content: flex-end;
+  }
+}
+
+.notice {
+  position: absolute;
+  right: 25px;
+  bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .notice {
+    right: 0;
   }
 }
 
@@ -95,13 +108,17 @@
     }
   }
 
+  &__error {
+    font-size: 13px;
+    color: #ff9d9d;
+  }
+
   &__control {
     display: flex;
     align-items: center;
     gap: 8px;
 
     input,
-    select,
     textarea {
       flex: 1;
       width: 100%;
@@ -110,35 +127,20 @@
       background: $bg-color;
       color: $primary-purple;
       font: inherit;
+
+      &:focus {
+        background: #FEE9D4;
+      }
     }
 
     textarea {
       resize: none;
     }
 
-    &--select {
-      position: relative;
-
-      select {
-        appearance: none;
-        cursor: pointer;
-        padding-right: 36px;
-      }
-    }
-
     &--textarea {
       align-items: flex-start;
     }
   }
-}
-
-.select-arrow {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  width: 20px;
 }
 
 .icon-btn {
@@ -199,5 +201,66 @@
 
   .questions {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .new-survey {
+    padding: 40px 16px;
+    gap: 32px;
+
+    &__head {
+      position: relative;
+    }
+
+    &__cancel {
+      position: absolute;
+      top: 0;
+      right: 12px;
+    }
+
+    &__panel {
+      gap: 48px;
+      padding: 40px 10px;
+    }
+
+    &__foot {
+      justify-content: center;
+    }
+  }
+
+  .survey__basics{
+   gap: 10px; 
+  }
+
+  h2{
+   margin-top: 16px; 
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .survey,
+  .questions {
+    gap: 48px;
+  }
+
+  .row {
+    flex-direction: column-reverse;
+  }
+
+  .field {
+    position: relative;
+  }
+
+  .field__control .icon-btn {
+    position: absolute;
+    top: 0;
+    right: 12px;
+  }
+
+  .pill-btn {
+    justify-self: center;
   }
 }

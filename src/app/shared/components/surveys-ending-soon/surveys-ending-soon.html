@@ -8,13 +8,13 @@
       }
     } @else {
       @for (survey of surveys; track survey.id) {
-        <article class="card">
+        <a class="card" [routerLink]="['/survey', survey.id]">
           <div class="card__body">
             <span class="card__category">{{ survey.category }}</span>
             <h3 class="card__title">{{ survey.title }}</h3>
           </div>
           <span class="card__badge">{{ endsLabel(survey.endsInDays) }}</span>
-        </article>
+        </a>
       } @empty {
         <p class="ending-soon__empty">No surveys ending soon.</p>
       }

@@ -1,0 +1,34 @@
+<button
+  type="button"
+  class="trigger"
+  [class.trigger--open]="open"
+  [class.trigger--chosen]="!!value"
+  [disabled]="disabled"
+  (click)="toggle()"
+>
+  <span>{{ placeholder }}</span>
+  <span class="trigger__arrow">
+    <img class="trigger__arrow-img" src="/imgs/arrow_drop_down.svg" alt="" />
+    <img class="trigger__arrow-img trigger__arrow-img--active" src="/imgs/arrow_drop_down_onhover.svg" alt="" />
+  </span>
+</button>
+
+@if (open) {
+  <ul class="panel" role="listbox">
+    @for (option of options; track option) {
+      <li
+        class="option"
+        [class.option--selected]="option === value"
+        role="option"
+        [attr.aria-selected]="option === value"
+        (click)="select(option)"
+      >
+        {{ option }}
+      </li>
+    }
+  </ul>
+}
+
+@if (value) {
+  <span class="value">{{ value }}</span>
+}

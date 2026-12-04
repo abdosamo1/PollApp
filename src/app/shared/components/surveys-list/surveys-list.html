@@ -1,1 +1,45 @@
-<p>surveys-list works!</p>
+<section class="list">
+  <div class="list__toolbar">
+    <div class="list__filters">
+      <button
+        type="button"
+        class="chip"
+        [class.chip--selected]="filter === 'active'"
+        (click)="filter = 'active'"
+      >
+        Active survey
+      </button>
+      <button
+        type="button"
+        class="chip"
+        [class.chip--selected]="filter === 'past'"
+        (click)="filter = 'past'"
+      >
+        Past survey
+      </button>
+    </div>
+
+    <app-category-select
+      class="list__sort"
+      placeholder="Sort by categories"
+      [options]="categoryOptions"
+      [formControl]="category"
+    />
+  </div>
+
+  <div class="list__items">
+    @for (survey of visibleSurveys; track survey.id) {
+      <a class="item" [routerLink]="['/survey', survey.id]">
+        <div class="item__body">
+          <span class="item__category">{{ survey.category }}</span>
+          <h3 class="item__title">{{ survey.title }}</h3>
+        </div>
+        @if (survey.endsInDays !== null) {
+          <span class="item__badge">{{ endsLabel(survey.endsInDays) }}</span>
+        }
+      </a>
+    } @empty {
+      <p class="list__empty">No {{ filter }} surveys.</p>
+    }
+  </div>
+</section>
