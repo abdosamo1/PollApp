@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+
 import { Button } from '../button/button';
 
 @Component({
@@ -10,9 +11,10 @@ import { Button } from '../button/button';
 export class HomeIntro {
   @Output() newSurvey = new EventEmitter<void>();
 
-  heading = 'Collect Feedback, Unlock Ideas';
-  home_text = 'Create and share surveys in minutes – from team events to workplace culture. Collect opinions, engage your audience, and turn feedback into action.'
-  button_text = 'New Survey';
+  readonly heading: string = 'Collect Feedback, Unlock Ideas';
+  readonly homeText: string =
+    'Create and share surveys in minutes – from team events to workplace culture. Collect opinions, engage your audience, and turn feedback into action.';
+  readonly buttonText: string = 'New Survey';
 
-  hovered = false;
+  hovered: boolean = false;
 }

@@ -1,13 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
 import { Header } from './layout/header/header';
 
 @Component({
   imports: [RouterOutlet, Header],
   selector: 'app-root',
   styleUrl: './app.scss',
-  templateUrl: './app.html'
+  templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('poll-app');
-}
+export class App {}

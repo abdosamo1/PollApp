@@ -1,13 +1,13 @@
 @if (isHome()) {
-  <img src="/imgs/icon.png" alt="header-image" class="app-logo" />
+  <img src="./assets/imgs/icon.png" alt="header-image" class="app-logo" />
 } @else {
   <a routerLink="/" class="app-logo-link" aria-label="Go to home">
-    <img src="/imgs/dark-icon.png" alt="header-image" class="app-logo" />
+    <img src="./assets/imgs/dark-icon.png" alt="header-image" class="app-logo" />
   </a>
 }
 
 @if (isSurveyView()) {
   <app-button variant="primary" (clicked)="onCreateSurvey()">
-    {{ btn_text }}
+    {{ buttonText }}
   </app-button>
 }

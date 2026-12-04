@@ -1,10 +1,8 @@
-import { Component, ElementRef, HostListener, Input, forwardRef } from '@angular/core';
+import { Component, ElementRef, HostListener, Input, forwardRef, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'app-category-select',
-  standalone: true,
-  imports: [],
   styleUrl: './category-select.scss',
   templateUrl: './category-select.html',
   providers: [
@@ -13,33 +11,48 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class CategorySelect implements ControlValueAccessor {
   @Input() options: readonly string[] = [];
-  @Input() placeholder = 'Choose category';
+  @Input() placeholder: string = 'Choose category';
 
-  value = '';
-  open = false;
-  disabled = false;
+  value: string = '';
+  open: boolean = false;
+  disabled: boolean = false;
 
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
   private onChange: (value: string) => void = () => {};
   private onTouched: () => void = () => {};
 
-  constructor(private host: ElementRef<HTMLElement>) {}
-
-  /** Reactive forms: pushes an external value into the control. */
+  /**
+   * Reactive forms: pushes an external value into the control.
+   *
+   * @param value - The new value, `null` when reset.
+   */
   writeValue(value: string | null): void {
     this.value = value ?? '';
   }
 
-  /** Reactive forms: registers the value-change callback. */
+  /**
+   * Reactive forms: registers the value-change callback.
+   *
+   * @param fn - Called with the newly selected option.
+   */
   registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  /** Reactive forms: registers the touched callback. */
+  /**
+   * Reactive forms: registers the touched callback.
+   *
+   * @param fn - Called when the control is touched.
+   */
   registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  /** Reactive forms: reflects the disabled state. */
+  /**
+   * Reactive forms: reflects the disabled state.
+   *
+   * @param isDisabled - Whether the control is disabled.
+   */
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
@@ -51,7 +64,11 @@ export class CategorySelect implements ControlValueAccessor {
     if (!this.open) this.onTouched();
   }
 
-  /** Selects an option, notifies the form, and closes the panel. */
+  /**
+   * Selects an option, notifies the form, and closes the panel.
+   *
+   * @param option - The chosen option.
+   */
   select(option: string): void {
     this.value = option;
     this.onChange(option);
@@ -59,10 +76,15 @@ export class CategorySelect implements ControlValueAccessor {
     this.open = false;
   }
 
-  /** Closes the panel when a click lands outside the component. */
+  /**
+   * Closes the panel when a click lands outside the component.
+   *
+   * @param event - The document click.
+   */
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (this.open && !this.host.nativeElement.contains(event.target as Node)) {
+    const clickedOutside = !this.host.nativeElement.contains(event.target as Node);
+    if (this.open && clickedOutside) {
       this.open = false;
       this.onTouched();
     }

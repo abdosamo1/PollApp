@@ -1,0 +1,161 @@
+@use '../../../../styles/abstracts' as *;
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__title {
+    font-size: 32px;
+    color: $primary-purple;
+
+    span {
+      color: $primary-orange;
+    }
+  }
+
+  &__toggle {
+    align-self: flex-start;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    color: $primary-purple;
+    font-size: 18px;
+    font-weight: $fw-bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: #D9D9D91F;
+    }
+
+    img {
+      width: 20px;
+      transition: transform 0.15s ease;
+    }
+
+    &--open img {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__labels {
+    display: grid;
+  }
+
+  &__label {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    color: $primary-purple;
+    font-size: 18px;
+    font-weight: $fw-bold;
+
+    &--visible {
+      opacity: 1;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__intro {
+    font-size: 18px;
+    font-weight: $fw-bold;
+    color: $primary-purple;
+  }
+
+  &__empty {
+    @include flex-center;
+    min-height: 400px;
+    font-size: 18px;
+    font-weight: $fw-bold;
+    text-align: center;
+    color: $primary-purple;
+  }
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__question {
+    margin-bottom: 4px;
+    font-size: 18px;
+    font-weight: $fw-bold;
+    color: $primary-purple;
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 14px 1fr 36px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+
+  &__label {
+    color: $primary-purple;
+    font-size: 14px;
+    font-weight: $fw-bold;
+  }
+
+  &__track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 0 20px 20px 0;
+    background:#EDEDED;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: 0 20px 20px 0;
+    background: #ffb770;
+    transition: width 0.4s ease;
+  }
+
+  &__percent {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 800;
+    color: #D79451;
+  }
+}
+
+@media (max-width: 720px) {
+  .results {
+    padding: 0 16px;
+  }
+
+  .results__toggle {
+    display: inline-flex;
+    padding: 4px 6px 4px 10px;
+    gap: 4px;
+  }
+
+  .results__content {
+    transition:
+      opacity 0.2s ease,
+      display 0.2s allow-discrete;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  .results--collapsed .results__content {
+    display: none;
+    opacity: 0;
+  }
+}

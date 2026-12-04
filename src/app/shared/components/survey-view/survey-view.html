@@ -10,7 +10,7 @@
         <div class="survey__top">
           <span class="survey__badge">{{ closed() ? 'Closed' : 'Published' }}</span>
           <a class="survey__close mobile-only" routerLink="/" aria-label="Back to home">
-            <img src="/imgs/close-small-dark.svg" alt="" />
+            <img src="./assets/imgs/close-small-dark.svg" alt="" />
           </a>
         </div>
         <div class="survey__meta">
@@ -83,7 +83,7 @@
           <span class="results__label" [class.results__label--visible]="resultsOpen()">Close results</span>
           <span class="results__label" [class.results__label--visible]="!resultsOpen()">Show results</span>
         </span>
-        <img src="/imgs/arrow_drop_down_dark.svg" alt="" />
+        <img src="./assets/imgs/arrow-drop-down-dark.svg" alt="" />
       </button>
       <div class="results__content">
         <h2 class="results__title">Survey results <span>LIVE</span></h2>

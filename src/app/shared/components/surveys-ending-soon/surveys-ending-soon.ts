@@ -1,6 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+
 import { Survey } from '../../interfaces/survey-interface';
+import { endsLabel } from '../../utils/ends-label';
+
+/** Number of placeholder cards shown while surveys load. */
+const SKELETON_COUNT = 3;
 
 @Component({
   imports: [RouterLink],
@@ -10,14 +15,18 @@ import { Survey } from '../../interfaces/survey-interface';
 })
 export class SurveysEndingSoon {
   @Input() surveys: Survey[] = [];
-  @Input() loading = false;
+  @Input() loading: boolean = false;
 
-  readonly skeletons = [0, 1, 2];
+  readonly skeletons: number[] = Array.from({ length: SKELETON_COUNT }, (_, i) => i);
 
-  /** Badge text for a survey's remaining days ('' when it has no end date). */
+  /**
+   * Badge text for a survey's remaining days. Only running surveys are shown here,
+   * so 0 or less reads "Ends today".
+   *
+   * @param days - Days until the end date, or `null` without end date.
+   * @returns The badge text, or '' without end date.
+   */
   endsLabel(days: number | null): string {
-    if (days === null) return '';
-    if (days <= 0) return 'Ends today';
-    return `Ends in ${days} ${days === 1 ? 'Day' : 'Days'}`;
+    return days !== null && days <= 0 ? 'Ends today' : endsLabel(days);
   }
 }

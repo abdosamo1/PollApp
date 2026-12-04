@@ -17,7 +17,11 @@ export class NoticeOverlay {
   /** Fires whenever the notice closes — close button or Esc. */
   @Output() closed = new EventEmitter<void>();
 
-  /** Whether the notice is currently shown. */
+  /**
+   * Whether the notice is currently shown.
+   *
+   * @returns `true` while open.
+   */
   get isOpen(): boolean {
     return this.dialogRef.nativeElement.open;
   }
@@ -32,7 +36,11 @@ export class NoticeOverlay {
     this.dialogRef.nativeElement.close();
   }
 
-  /** Esc closes only this notice, not a modal it may sit inside. */
+  /**
+   * Esc closes only this notice, not a modal it may sit inside.
+   *
+   * @param event - The Escape keydown.
+   */
   onEscape(event: Event): void {
     event.preventDefault();
     event.stopPropagation();

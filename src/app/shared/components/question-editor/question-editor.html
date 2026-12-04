@@ -4,10 +4,10 @@
     <button
       type="button"
       class="icon-btn"
-      [title]="index === 0 ? 'Clear question' : 'Remove question'"
-      [attr.aria-label]="index === 0 ? 'Clear question' : 'Remove question'"
+      [title]="isFirst ? 'Clear question' : 'Remove question'"
+      [attr.aria-label]="isFirst ? 'Clear question' : 'Remove question'"
       (click)="onDelete()"
-      [disabled]="index === 0 && isEmpty"
+      [disabled]="isFirst && isEmpty"
     ></button>
   </div>
 
@@ -49,7 +49,7 @@
             title="Remove answer"
             aria-label="Remove answer"
             (click)="removeAnswer(a)"
-            [disabled]="answers.length === 2"
+            [disabled]="answers.length === minAnswers"
           ></button>
         </div>
       }
@@ -58,9 +58,9 @@
     <button type="button" class="link-btn" (click)="addAnswer()">
       <span class="link-btn__text">
         Add answer
-        <span class="link-btn__icon"><img src="/imgs/add_circle.svg" alt="" width="16" height="16" /></span>
+        <span class="link-btn__icon"><img src="./assets/imgs/add-circle.svg" alt="" width="16" height="16" /></span>
       </span>
-      <img class="link-btn__line" src="/imgs/line.svg" alt="" />
+      <img class="link-btn__line" src="./assets/imgs/line.svg" alt="" />
     </button>
   </div>
 </fieldset>

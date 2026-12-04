@@ -1,8 +1,14 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
+/** Matches `DD.MM.YYYY`. */
 const GERMAN_DATE = /^(\d{2})\.(\d{2})\.(\d{4})$/;
 
-/** Parses a `DD.MM.YYYY` string into a Date, or `null` if malformed or not a real date. */
+/**
+ * Parses a `DD.MM.YYYY` string into a Date.
+ *
+ * @param value - The typed date.
+ * @returns The date, or `null` if malformed or not a real date.
+ */
 export function parseGermanDate(value: string): Date | null {
   const match = GERMAN_DATE.exec(value.trim());
   if (!match) return null;
@@ -13,14 +19,24 @@ export function parseGermanDate(value: string): Date | null {
   return isReal ? date : null;
 }
 
-/** `true` when `date` falls on a calendar day after today. */
+/**
+ * Checks whether a date falls on a calendar day after today.
+ *
+ * @param date - The date to check.
+ * @returns `true` for tomorrow or later.
+ */
 function isFuture(date: Date): boolean {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   return date.getTime() > today.getTime();
 }
 
-/** Validator for an optional end date — must be a real `DD.MM.YYYY` date in the future. */
+/**
+ * Validator for an optional end date — must be a real `DD.MM.YYYY` date in the future.
+ *
+ * @param control - The end date control.
+ * @returns `null` when valid, otherwise `dateFormat` or `datePast`.
+ */
 export const germanDateValidator: ValidatorFn = (
   control: AbstractControl,
 ): ValidationErrors | null => {

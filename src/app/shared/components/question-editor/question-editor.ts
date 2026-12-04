@@ -1,59 +1,87 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { QuestionForm, createAnswerControl } from './question-form';
+import { FormArray, FormControl, ReactiveFormsModule } from '@angular/forms';
+
+import { optionLabel } from '../../utils/option-label';
+import { MIN_ANSWERS, QuestionForm, createAnswerControl } from './question-form';
 
 @Component({
   selector: 'app-question-editor',
-  standalone: true,
   imports: [ReactiveFormsModule],
   styleUrl: './question-editor.scss',
   templateUrl: './question-editor.html',
 })
 export class QuestionEditor {
   @Input({ required: true }) group!: QuestionForm;
-  @Input() index = 0;
-  @Input() removable = true;
+  @Input() index: number = 0;
+  @Input() removable: boolean = true;
 
   @Output() remove = new EventEmitter<void>();
 
-  /** The answers form array of the bound question. */
-  get answers() {
+  readonly answerLabel = optionLabel;
+  readonly minAnswers = MIN_ANSWERS;
+
+  /**
+   * The answers form array of the bound question.
+   *
+   * @returns The answer controls.
+   */
+  get answers(): FormArray<FormControl<string>> {
     return this.group.controls.answers;
   }
 
-  /** Letter label for an answer row: 0 -> "A", 1 -> "B", ... */
-  answerLabel(index: number): string {
-    return String.fromCharCode(65 + index);
+  /**
+   * Question 1 can never be removed, only cleared.
+   *
+   * @returns `true` for the first question.
+   */
+  get isFirst(): boolean {
+    return this.index === 0;
   }
 
-  /** True while the question text and every answer field are empty (disables Q1's clear icon). */
+  /**
+   * Whether the question text and every answer field are empty (disables Q1's clear icon).
+   *
+   * @returns `true` while nothing is typed.
+   */
   get isEmpty(): boolean {
     const { text, answers } = this.group.getRawValue();
     return !text && answers.every((answer) => !answer);
   }
 
   /**
-   * Delete icon next to the question title. Question 1 can never be removed, so there it
-   * only empties the text of every input (question + answers); other questions are removed.
+   * Delete icon next to the question title: clears Question 1, removes every other question.
    */
   onDelete(): void {
-    if (this.index === 0) {
-      this.group.controls.text.setValue('');
-      this.answers.controls.forEach((answer) => answer.setValue(''));
+    if (this.isFirst) {
+      this.clearTexts();
       return;
     }
     this.remove.emit();
   }
 
-  /** Appends an empty answer control. */
+  /**
+   * Appends an empty answer control.
+   */
   addAnswer(): void {
     this.answers.push(createAnswerControl());
   }
 
-  /** Removes the answer at `index`, always keeping at least two. */
+  /**
+   * Removes an answer, always keeping the minimum number of answers.
+   *
+   * @param index - Position of the answer to remove.
+   */
   removeAnswer(index: number): void {
-    if (this.answers.length > 2) {
+    if (this.answers.length > MIN_ANSWERS) {
       this.answers.removeAt(index);
     }
+  }
+
+  /**
+   * Empties the question text and every answer field.
+   */
+  private clearTexts(): void {
+    this.group.controls.text.setValue('');
+    this.answers.controls.forEach((answer) => answer.setValue(''));
   }
 }

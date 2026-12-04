@@ -1,29 +1,33 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+type ButtonSize = 'sm' | 'md';
+type ButtonType = 'button' | 'submit';
 
 const VARIANT_ICONS: Partial<Record<ButtonVariant, string>> = {
-  primary: '/imgs/add_circle_purple.svg',
-  secondary: '/imgs/check.svg',
-  tertiary: '/imgs/close.svg'
+  primary: './assets/imgs/add-circle-purple.svg',
+  secondary: './assets/imgs/check.svg',
+  tertiary: './assets/imgs/close.svg',
 };
 
 @Component({
   selector: 'app-button',
-  standalone: true,
-  imports: [],
   styleUrl: './button.scss',
   templateUrl: './button.html',
 })
 export class Button {
   @Input() variant: ButtonVariant = 'primary';
-  @Input() size: 'sm' | 'md' = 'md';
-  @Input() type: 'button' | 'submit' = 'button';
-  @Input() disabled = false;
+  @Input() size: ButtonSize = 'md';
+  @Input() type: ButtonType = 'button';
+  @Input() disabled: boolean = false;
 
   @Output() clicked = new EventEmitter<void>();
 
-  /** Icon path for the current variant, or `undefined` if the variant has none. */
+  /**
+   * Icon path for the current variant.
+   *
+   * @returns The icon URL, or `undefined` if the variant has none.
+   */
   get icon(): string | undefined {
     return VARIANT_ICONS[this.variant];
   }

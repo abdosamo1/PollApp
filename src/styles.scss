@@ -1,6 +1,6 @@
 @use 'styles/main.scss' as *;
 
 app-root {
-    @include flex-center-col;
-    justify-content: flex-start;
+  @include flex-center-col;
+  justify-content: flex-start;
 }

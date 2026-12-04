@@ -1,42 +1,42 @@
 @use '../../../../styles/abstracts' as *;
 
-:host{
-    @include flex-center-col;
-    justify-content: flex-start;
-    width: 100%;
-    min-height: 100vh;
-    background: $primary-purple;
-    padding: $content-padding;
-    padding-top: 177px;
+:host {
+  @include flex-center-col;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  background: $primary-purple;
+  padding: $content-padding;
+  padding-top: 177px;
 }
 
 .surveys {
-    display: flex;
-    flex-direction: column;
-    gap: 48px;
-    width: 100%;
-    margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  margin-top: 96px;
 
-    &__title {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 24px;
-    }
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
 }
 
 @media (max-width: 720px) {
-    :host {
-        padding: 148px 16px 48px;
-    }
+  :host {
+    padding: 148px 16px 48px;
+  }
 
-    .surveys {
-        margin-top: 80px;
+  .surveys {
+    margin-top: 80px;
 
-        &__title {
-            font-size: 54px;
-            font-weight: 400;
-            text-align: center;
-        }
+    &__title {
+      font-size: 54px;
+      font-weight: 400;
+      text-align: center;
     }
+  }
 }

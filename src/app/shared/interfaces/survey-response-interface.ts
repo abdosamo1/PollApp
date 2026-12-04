@@ -1,8 +1,8 @@
 export interface QuestionAnswer {
   questionId: string;
-  selectedOptionIds?: string[]; 
-  text?: string;                
-  ratingValue?: number;         
+  selectedOptionIds?: string[];
+  text?: string;
+  ratingValue?: number;
 }
 
 export interface SurveyResponse {

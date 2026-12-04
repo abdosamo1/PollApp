@@ -1,15 +1,7 @@
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  OnDestroy,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnDestroy, Output, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-modal',
-  standalone: true,
   styleUrl: './modal.scss',
   templateUrl: './modal.html',
 })
@@ -20,9 +12,9 @@ export class Modal implements OnDestroy {
   /** Fires whenever the dialog closes — backdrop click, Esc, or close(). */
   @Output() closed = new EventEmitter<void>();
 
-  private previousBodyOverflow = '';
+  private previousBodyOverflow: string = '';
   /** Whether this modal currently holds the body scroll lock. */
-  private scrollLocked = false;
+  private scrollLocked: boolean = false;
 
   /** Opens the dialog as a modal overlay and locks background scrolling. */
   open(): void {
@@ -51,6 +43,9 @@ export class Modal implements OnDestroy {
     this.unlockScroll();
   }
 
+  /**
+   * Stops the page behind the modal from scrolling (only once per open).
+   */
   private lockScroll(): void {
     if (this.scrollLocked) return;
     this.previousBodyOverflow = document.body.style.overflow;
@@ -58,6 +53,9 @@ export class Modal implements OnDestroy {
     this.scrollLocked = true;
   }
 
+  /**
+   * Restores the page's scrolling, if this modal locked it.
+   */
   private unlockScroll(): void {
     if (!this.scrollLocked) return;
     document.body.style.overflow = this.previousBodyOverflow;

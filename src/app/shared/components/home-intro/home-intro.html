@@ -1,13 +1,22 @@
 <div class="head">
-    <div class="headder-container">
-        <div class="headder-texts">
-            <h1>{{heading}}</h1>
-            <p>{{home_text}}</p>
-        </div>
-        <app-button class="icon-on-mobile dark-on-mobile" variant="primary" (clicked)="newSurvey.emit()"> {{button_text}} </app-button>
+  <div class="headder-container">
+    <div class="headder-texts">
+      <h1>{{ heading }}</h1>
+      <p>{{ homeText }}</p>
     </div>
+    <app-button
+      class="icon-on-mobile dark-on-mobile"
+      variant="primary"
+      (clicked)="newSurvey.emit()"
+    >
+      {{ buttonText }}
+    </app-button>
+  </div>
 
-    <div class="img-container" (mouseenter)="hovered = true" (mouseleave)="hovered = false">
-        <img [src]="hovered ? '/imgs/hovered-img.png' : '/imgs/unhovered-img.png'" alt="home-img">
-    </div>
+  <div class="img-container" (mouseenter)="hovered = true" (mouseleave)="hovered = false">
+    <img
+      [src]="hovered ? './assets/imgs/hovered-img.png' : './assets/imgs/unhovered-img.png'"
+      alt="home-img"
+    />
+  </div>
 </div>

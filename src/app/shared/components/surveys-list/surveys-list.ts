@@ -2,12 +2,16 @@ import { Component, Input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { Survey } from '../../interfaces/survey-interface';
+
 import { SURVEY_CATEGORIES } from '../../constants/survey-categories';
+import { Survey } from '../../interfaces/survey-interface';
+import { endsLabel } from '../../utils/ends-label';
 import { CategorySelect } from '../category-select/category-select';
 
 /** Dropdown entry that removes the category filter. */
 const ALL_SURVEYS = 'All Surveys';
+
+type SurveyFilter = 'active' | 'past';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule, CategorySelect],
@@ -18,39 +22,64 @@ const ALL_SURVEYS = 'All Surveys';
 export class SurveysList {
   @Input() surveys: Survey[] = [];
 
-  filter: 'active' | 'past' = 'active';
+  filter: SurveyFilter = 'active';
 
-  readonly categoryOptions = [ALL_SURVEYS, ...SURVEY_CATEGORIES];
+  readonly categoryOptions: string[] = [ALL_SURVEYS, ...SURVEY_CATEGORIES];
   /** Selected category; '' shows every category. */
   readonly category = new FormControl('', { nonNullable: true });
 
+  readonly endsLabel = endsLabel;
+
+  /**
+   * Clears the category filter when "All Surveys" is picked, so no category label stays
+   * shown under the dropdown.
+   */
   constructor() {
-    // "All Surveys" clears the filter, so no category stays shown under the dropdown.
     this.category.valueChanges.pipe(takeUntilDestroyed()).subscribe((value) => {
       if (value === ALL_SURVEYS) this.category.setValue('', { emitEvent: false });
     });
   }
 
-  /** Surveys matching the selected chip and category; surveys without an end date count as active. */
+  /**
+   * Surveys matching the selected chip and category.
+   *
+   * @returns The filtered surveys.
+   */
   get visibleSurveys(): Survey[] {
-    const category = this.category.value.toLowerCase();
     return this.surveys.filter(
-      (s) =>
-        this.isPast(s) === (this.filter === 'past') &&
-        (!category || s.category.toLowerCase() === category),
+      (survey) => this.matchesChip(survey) && this.matchesCategory(survey),
     );
   }
 
-  /** True once a survey's end date has passed. */
+  /**
+   * Checks whether a survey's end date has passed.
+   *
+   * @param survey - The survey to check.
+   * @returns `true` once ended; surveys without an end date never end.
+   */
   isPast(survey: Survey): boolean {
     return survey.endsInDays !== null && survey.endsInDays < 0;
   }
 
-  /** Badge text for a survey's remaining days ('' when it has no end date). */
-  endsLabel(days: number | null): string {
-    if (days === null) return '';
-    if (days < 0) return 'Ended';
-    if (days === 0) return 'Ends today';
-    return `Ends in ${days} ${days === 1 ? 'Day' : 'Days'}`;
+  /**
+   * Checks a survey against the Active/Past chip.
+   *
+   * @param survey - The survey to check.
+   * @returns `true` when it belongs to the selected chip.
+   */
+  private matchesChip(survey: Survey): boolean {
+    const wantsPast = this.filter === 'past';
+    return this.isPast(survey) === wantsPast;
+  }
+
+  /**
+   * Checks a survey against the selected category.
+   *
+   * @param survey - The survey to check.
+   * @returns `true` when no category is selected or the categories match.
+   */
+  private matchesCategory(survey: Survey): boolean {
+    const selected = this.category.value.toLowerCase();
+    return !selected || survey.category.toLowerCase() === selected;
   }
 }

@@ -1,4 +1,4 @@
-import { Question } from "./question-interface";
+import { Question } from './question-interface';
 
 /** Raw row shape as it comes back from the `surveys` table. */
 export interface SurveyRow {
