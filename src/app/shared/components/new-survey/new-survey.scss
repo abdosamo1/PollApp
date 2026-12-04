@@ -16,6 +16,10 @@
   background: $primary-purple;
   border-radius: $form-radius;
 
+  &__logo {
+    display: none;
+  }
+
   &__head {
     @include flex-center;
     width: 100%;
@@ -205,9 +209,20 @@
 }
 
 @media (max-width: 720px) {
+  :host {
+    align-self: flex-start;
+  }
+
   .new-survey {
+    min-height: auto;
     padding: 40px 16px;
     gap: 32px;
+
+    &__logo {
+      display: block;
+      height: 49px;
+      margin: 0 16px 54px;
+    }
 
     &__head {
       position: relative;
@@ -226,41 +241,68 @@
 
     &__foot {
       justify-content: center;
+      margin-top: 16px;
     }
   }
 
-  .survey__basics{
-   gap: 10px; 
+  .survey__basics {
+    gap: 8px;
   }
 
-  h2{
-   margin-top: 16px; 
+  h2 {
+    margin-top: 16px;
+    line-height: 42px;
   }
 
   .desktop-only {
     display: none;
   }
 
-  .survey,
+  .survey {
+    gap: 8px;
+  }
+
   .questions {
     gap: 48px;
   }
 
   .row {
     flex-direction: column-reverse;
+    gap: 8px;
+
+    .field:has(app-category-select) {
+      min-height: 55px;
+    }
   }
 
   .field {
     position: relative;
+    gap: 4px;
+  }
+
+  .field__label {
+    min-height: 26px;
+    line-height: normal;
   }
 
   .field__control .icon-btn {
     position: absolute;
     top: 0;
-    right: 12px;
+    right: 16px;
+  }
+
+  .field__control--textarea textarea {
+    height: 108px;
   }
 
   .pill-btn {
     justify-self: center;
+    gap: 10px;
+    margin-top: 40px;
+    padding: 8px 12px;
+    background: rgba(255, 183, 112, 0.3);
+    font-family: $font-ui;
+    font-size: 16px;
+    font-weight: $fw-bold;
   }
 }

@@ -79,8 +79,24 @@
     margin-left: 0;
   }
 
-  :host(.dark-on-mobile) .btn--primary {
+  :host(.dark-on-mobile) .btn {
     background-color: $primary-orange;
+  }
+
+  :host(.icon-only-on-mobile) .btn {
+    width: 39px;
+    height: 32px;
+    padding: 0;
+  }
+
+  :host(.icon-only-on-mobile) .btn .icon-slot {
+    width: 14px;
+    margin-left: 0;
+
+    img {
+      width: 14px;
+      height: 14px;
+    }
   }
 
   :host(.new-survey__cancel) .icon-slot {

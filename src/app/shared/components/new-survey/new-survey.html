@@ -1,4 +1,6 @@
-<form class="new-survey" [formGroup]="newForm" (ngSubmit)="onSubmit()">
+<img class="new-survey__logo" src="/imgs/dark-icon.png" alt="Poll App" />
+
+<form class="new-survey"[formGroup]="newForm" (ngSubmit)="onSubmit()">
   <header class="new-survey__head">
     <div class="new-survey__heading">
       <span class="draft">Draft</span>
@@ -46,7 +48,7 @@
           </label>
 
           <div class="field">
-            <app-category-select formControlName="category" [options]="categories" />
+            <app-category-select class="flush-on-mobile" formControlName="category" [options]="categories" />
           </div>
         </div>
       </div>
@@ -81,7 +83,7 @@
   }
 
   <footer class="new-survey__foot">
-    <app-button class="icon-on-mobile" type="submit" variant="secondary" [disabled]="submitting || publishedId !== null">Publish</app-button>
+    <app-button class="icon-on-mobile dark-on-mobile" type="submit" variant="secondary" [disabled]="submitting || publishedId !== null">Publish</app-button>
 
     <app-notice-overlay #requiredNotice class="notice">
       Please fill in all required fields before publishing<span class="mob-only">!</span>

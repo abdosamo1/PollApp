@@ -168,12 +168,34 @@
 }
 
 @media (max-width: 720px) {
+  .question {
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+    margin-right: 16px;
+  }
+
+  .answers {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .checkbox {
+    gap: 4px;
+  }
+
   .answers__row {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
       'label remove'
       'input input';
+    grid-template-rows: 24px auto;
+    align-items: start;
+    row-gap: 4px;
 
     .answers__label {
       grid-area: label;
@@ -186,5 +208,10 @@
     input {
       grid-area: input;
     }
+  }
+
+  .link-btn {
+    margin-top: 8px;
+    margin-left: 0;
   }
 }
